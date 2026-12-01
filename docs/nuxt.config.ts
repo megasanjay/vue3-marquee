@@ -7,8 +7,8 @@ export default defineNuxtConfig({
       script: [
         {
           src: 'https://umami.sanjaysoundarajan.dev/mushroom',
-          async: true,
-          'data-website-id': '076e376b-e7ba-457e-85e3-c3e7fc55ec61',
+          defer: true,
+          'data-website-id': '8cd637ad-4104-48b9-a46e-0183d1206eff',
         },
       ],
     },
