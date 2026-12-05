@@ -22,8 +22,8 @@ OUTPUT: Returns a structured list with:
   cache: '1h',
   handler: async () => {
     const event = useEvent()
-    const url = getRequestURL(event)
-    const siteUrl = import.meta.dev ? `${url.protocol}//${url.hostname}:${url.port}` : url.origin
+    // Links only; never derived from request headers, which the caller controls
+    const siteUrl = import.meta.dev ? getRequestURL(event).origin : useRuntimeConfig(event).public.siteUrl
 
     try {
       // `.navigation.yml` files live in the same collection; only list markdown pages

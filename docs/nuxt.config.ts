@@ -29,6 +29,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    public: {
+      // Overridable with NUXT_PUBLIC_SITE_URL. Server code must use this rather than
+      // the request's Host header, which the caller controls.
+      siteUrl: 'https://vue3-marquee.vercel.app'
+    }
+  },
+
   site: {
     url: 'https://vue3-marquee.vercel.app',
     name: 'Vue 3 Marquee'

@@ -19,8 +19,8 @@ WORKFLOW: This tool returns the complete page content including title, descripti
   cache: '1h',
   handler: async ({ path }) => {
     const event = useEvent()
-    const url = getRequestURL(event)
-    const siteUrl = import.meta.dev ? `${url.protocol}//${url.hostname}:${url.port}` : url.origin
+    // Links only; never derived from request headers, which the caller controls
+    const siteUrl = import.meta.dev ? getRequestURL(event).origin : useRuntimeConfig(event).public.siteUrl
 
     try {
       const page = await queryCollection(event, 'docs')
@@ -35,9 +35,8 @@ WORKFLOW: This tool returns the complete page content including title, descripti
         }
       }
 
-      const content = await $fetch<string>(`/raw${path}.md`, {
-        baseURL: siteUrl
-      })
+      // Relative path: Nitro serves this in-process, so no outbound request is made
+      const content = await event.$fetch<string>(`/raw${path}.md`)
 
       const result = {
         title: page.title,
