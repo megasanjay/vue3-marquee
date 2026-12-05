@@ -1,5 +1,17 @@
+# Only install package versions that have been published for at least 5 days
+minimumReleaseAge: 7200
+
+# Save exact versions (no ^ or ~) when adding dependencies
+savePrefix: ''
+
 allowBuilds:
-  esbuild: true
-  vue-demi: true
+  '@parcel/watcher': false
+  '@tailwindcss/oxide': false
+  better-sqlite3: false
+  esbuild: false
+  sharp: true
+  unrs-resolver: false
+  vue-demi: false
+
 minimumReleaseAgeExclude:
   - vue3-marquee@4.3.0

@@ -2,27 +2,42 @@
   "name": "vue3-marquee-documentation",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "nuxi dev",
-    "build": "nuxi build",
-    "generate": "nuxi generate",
-    "preview": "nuxi preview",
-    "lint": "eslint ."
-  },
-  "devDependencies": {
-    "@nuxt-themes/docus": "^1.12.1",
-    "@nuxt/devtools": "^1.0.0",
-    "@nuxt/eslint-config": "^0.3.0",
-    "@nuxtjs/plausible": "^0.2.1",
-    "@types/node": "^20.2.5",
-    "eslint": "^8.42.0",
-    "nuxt": "3.10.0"
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "vue3-lottie": "^3.0.0",
-    "vue3-marquee": "4.3.0"
+    "@iconify-json/lucide": "1.2.162",
+    "@iconify-json/simple-icons": "1.2.105",
+    "@iconify-json/vscode-icons": "1.2.102",
+    "@nuxt/content": "3.17.0",
+    "@nuxt/image": "2.2.1",
+    "@nuxt/ui": "4.13.1",
+    "@nuxtjs/mcp-toolkit": "0.24.4",
+    "@nuxtjs/mdc": "0.23.4",
+    "@takumi-rs/core": "2.22.1",
+    "@vueuse/core": "15.1.0",
+    "nuxt": "4.7.1",
+    "nuxt-llms": "0.3.2",
+    "nuxt-og-image": "7.3.0",
+    "tailwindcss": "4.3.5",
+    "ufo": "1.6.4",
+    "unist-util-visit": "5.2.0",
+    "vue3-marquee": "4.3.0",
+    "zod": "4.6.7"
   },
-  "resolutions": {
-    "string-width": "4.2.3"
+  "devDependencies": {
+    "@nuxt/eslint": "1.17.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-better-tailwindcss": "4.11.0",
+    "nuxt-agent-discovery": "0.8.3",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
   }
 }
