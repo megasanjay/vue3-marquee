@@ -2,14 +2,12 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import Vue from '@vitejs/plugin-vue'
-import VueTypeImports from 'vite-plugin-vue-type-imports'
 import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [
     Vue(),
-    VueTypeImports(),
     cssInjectedByJsPlugin(),
     dts({
       insertTypesEntry: true,
@@ -25,7 +23,7 @@ export default defineConfig({
       }),
       // CJS consumers need .d.cts files since the package is "type": "module"
       afterBuild: () => {
-        const dist = resolve(__dirname, 'dist')
+        const dist = resolve(import.meta.dirname, 'dist')
         for (const file of readdirSync(dist)) {
           if (!file.endsWith('.d.ts')) continue
           const content = readFileSync(resolve(dist, file), 'utf-8').replace(
@@ -39,7 +37,7 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, './src/index.ts'),
+      entry: resolve(import.meta.dirname, './src/index.ts'),
       name: 'vue3marquee',
       formats: ['es', 'cjs'],
       // .cjs extension is required for CommonJS output in a "type": "module" package

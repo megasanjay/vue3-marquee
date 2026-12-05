@@ -1,57 +1,23 @@
-# Docus Starter
+# vue3-marquee documentation
 
-Starter template for [Docus](https://docus.dev).
-
-## Clone
-
-Clone the repository (using `nuxi`):
-
-```bash
-npx nuxi init -t themes/docus
-```
+Documentation site for [vue3-marquee](https://github.com/megasanjay/vue3-marquee), built with [Nuxt](https://nuxt.com) and [Docus](https://docus.dev).
 
 ## Setup
 
-Install dependencies:
-
 ```bash
-yarn install
+pnpm install
 ```
 
 ## Development
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
-## Edge Side Rendering
-
-Can be deployed to Vercel Functions, Netlify Functions, AWS, and most Node-compatible environments.
-
-Look at all the available presets [here](https://v3.nuxtjs.org/guide/deploy/presets).
+## Static generation
 
 ```bash
-yarn build
+pnpm generate
 ```
 
-## Static Generation
-
-Use the `generate` command to build your application.
-
-The HTML files will be generated in the .output/public directory and ready to be deployed to any static compatible hosting.
-
-```bash
-yarn generate
-```
-
-## Preview build
-
-You might want to preview the result of your build locally, to do so, run the following command:
-
-```bash
-yarn preview
-```
-
----
-
-For a detailed explanation of how things work, check out [Docus](https://docus.dev).
+The site is generated into `.output/public`. Preview it locally with `pnpm preview`.

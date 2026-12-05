@@ -278,7 +278,7 @@ export default defineComponent({
   methods: {
     generateRandomString() {
       const randomString = Math.random().toString(36).substring(2, 15)
-      return `https://api.dicebear.com/7.x/adventurer/svg/seed=${randomString}`
+      return `https://api.dicebear.com/11.x/gaze/svg?seed=${randomString}&animation=true`
     },
     getImgURLS(num: number) {
       let array = []

@@ -8,13 +8,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "3.4.34",
+    "vue": "3.5.46",
     "vue3-marquee": "workspace:*"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "2.3.4",
-    "typescript": "5.4.5",
-    "vite": "2.9.18",
-    "vue-tsc": "0.40.13"
+    "@vitejs/plugin-vue": "6.0.11",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
   }
 }

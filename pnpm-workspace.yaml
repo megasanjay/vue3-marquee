@@ -1,5 +1,16 @@
 packages:
   - 'packages/**'
   - 'packages/playground'
+
+# Only install package versions that have been published for at least 5 days
+minimumReleaseAge: 7200
+
+# Save exact versions (no ^ or ~) when adding dependencies
+savePrefix: ''
+
 allowBuilds:
   esbuild: true
+
+overrides:
+  # TypeScript 7 (native) has no JS compiler API yet, which vue-tsc/Volar and vite-plugin-dts require
+  typescript: 6.0.3
