@@ -1,3 +1,7 @@
+# Required by older pnpm versions (Vercel may install with pnpm 9)
+packages:
+  - '.'
+
 # Only install package versions that have been published for at least 5 days
 minimumReleaseAge: 7200
 
