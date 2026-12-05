@@ -8,7 +8,6 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
-    "dev:build": "vite build && tsc -d --emitDeclarationOnly && vue-typegen gen -s ./src -o ./dist",
     "prepublishOnly": "npm run build",
     "lint": "eslint \"{packages,playground}/**/*.{ts,tsx,vue,js,jsx,html}\"",
     "prettier": "npx prettier --write ."
@@ -44,18 +43,14 @@
     "./package.json": "./package.json"
   },
   "devDependencies": {
-    "@babel/types": "7.25.0",
-    "@types/node": "20.14.12",
-    "@vitejs/plugin-vue": "2.3.4",
-    "@vue/compiler-sfc": "^3.3.4",
-    "typescript": "5.4.5",
-    "vite": "2.9.18",
-    "vite-plugin-css-injected-by-js": "^3.1.2",
-    "vite-plugin-dts": "^3.0.0-beta.3",
-    "vite-plugin-vue-type-imports": "^0.2.4",
-    "vue": "3.4.34",
-    "vue-tsc": "0.40.13",
-    "vue-typegen": "0.2.0"
+    "@types/node": "26.6.11",
+    "@vitejs/plugin-vue": "6.0.11",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vite-plugin-css-injected-by-js": "5.0.3",
+    "vite-plugin-dts": "5.1.2",
+    "vue": "3.5.46",
+    "vue-tsc": "3.3.14"
   },
   "bugs": {
     "url": "https://github.com/megasanjay/vue3-marquee/issues",
