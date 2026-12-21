@@ -14,8 +14,8 @@
   },
   "devDependencies": {
     "nuxt": "4.7.1",
-    "typescript": "6.0.3",
-    "vue": "3.5.46",
-    "vue-router": "5.6.0"
+    "typescript": "7.0.2",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
   }
 }

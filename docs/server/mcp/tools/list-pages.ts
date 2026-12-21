@@ -23,7 +23,9 @@ OUTPUT: Returns a structured list with:
   handler: async () => {
     const event = useEvent()
     // Links only; never derived from request headers, which the caller controls
-    const siteUrl = import.meta.dev ? getRequestURL(event).origin : useRuntimeConfig(event).public.siteUrl
+    const siteUrl = import.meta.dev
+      ? getRequestURL(event).origin
+      : useRuntimeConfig(event).public.siteUrl
 
     try {
       // `.navigation.yml` files live in the same collection; only list markdown pages
@@ -32,7 +34,7 @@ OUTPUT: Returns a structured list with:
         .select('title', 'path', 'description')
         .all()
 
-      const result = pages.map(page => ({
+      const result = pages.map((page) => ({
         title: page.title,
         path: page.path,
         description: page.description,

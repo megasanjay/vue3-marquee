@@ -1,7 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
-    '@nuxt/eslint',
     '@nuxt/image',
     '@nuxt/ui',
     '@nuxt/content',
@@ -19,8 +18,8 @@ export default defineNuxtConfig({
     head: {
       script: [
         {
-          'src': 'https://umami.sanjaysoundarajan.dev/mushroom',
-          'defer': true,
+          src: 'https://umami.sanjaysoundarajan.dev/mushroom',
+          defer: true,
           'data-website-id': '8cd637ad-4104-48b9-a46e-0183d1206eff'
         }
       ]
@@ -55,17 +54,6 @@ export default defineNuxtConfig({
     }
   },
 
-  ui: {
-    eslint: {
-      ignore: ['^stars$', '^star-layer$', '^star$', '^image$', '^card$', '^word-style$'],
-      rules: {
-        'no-unknown-classes': 'error',
-        'no-conflicting-classes': 'error',
-        'no-palette-colors': 'error'
-      }
-    }
-  },
-
   experimental: {
     asyncContext: true
   },
@@ -77,15 +65,6 @@ export default defineNuxtConfig({
     // (`/api/props`, `/api/events`), not server routes, so they must be served as Markdown too
     excludePrefixes: {
       replace: ['/_', '/mcp', '/.well-known/']
-    }
-  },
-
-  eslint: {
-    config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
     }
   },
 
@@ -101,30 +80,22 @@ export default defineNuxtConfig({
       {
         title: 'Introduction',
         contentCollection: 'docs',
-        contentFilters: [
-          { field: 'path', operator: 'LIKE', value: '/introduction%' }
-        ]
+        contentFilters: [{ field: 'path', operator: 'LIKE', value: '/introduction%' }]
       },
       {
         title: 'API',
         contentCollection: 'docs',
-        contentFilters: [
-          { field: 'path', operator: 'LIKE', value: '/api%' }
-        ]
+        contentFilters: [{ field: 'path', operator: 'LIKE', value: '/api%' }]
       },
       {
         title: 'Examples',
         contentCollection: 'docs',
-        contentFilters: [
-          { field: 'path', operator: 'LIKE', value: '/examples%' }
-        ]
+        contentFilters: [{ field: 'path', operator: 'LIKE', value: '/examples%' }]
       },
       {
         title: 'AI',
         contentCollection: 'docs',
-        contentFilters: [
-          { field: 'path', operator: 'LIKE', value: '/ai%' }
-        ]
+        contentFilters: [{ field: 'path', operator: 'LIKE', value: '/ai%' }]
       }
     ]
   },
@@ -138,9 +109,7 @@ export default defineNuxtConfig({
   },
 
   prerender: {
-    routes: [
-      '/'
-    ],
+    routes: ['/'],
     crawlLinks: true
   }
 })

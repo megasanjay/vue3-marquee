@@ -12,23 +12,26 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.162",
-    "@iconify-json/simple-icons": "1.2.105",
-    "@iconify-json/vscode-icons": "1.2.102",
+    "@iconify-json/lucide": "1.2.166",
+    "@iconify-json/simple-icons": "1.2.107",
+    "@iconify-json/vscode-icons": "1.2.106",
     "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
-    "@nuxt/ui": "4.13.1",
-    "@nuxtjs/mcp-toolkit": "0.24.4",
-    "@nuxtjs/mdc": "0.23.4",
-    "@takumi-rs/core": "2.22.1",
+    "@nuxt/ui": "4.13.2",
+    "@nuxtjs/mcp-toolkit": "0.24.6",
+    "@nuxtjs/mdc": "0.23.5",
+    "@takumi-rs/core": "2.23.2",
     "@vueuse/core": "15.1.0",
     "nuxt": "4.7.1",
-    "nuxt-llms": "0.3.2",
-    "nuxt-og-image": "7.3.0",
+    "nuxt-llms": "0.3.3",
+    "nuxt-og-image": "7.4.0",
     "tailwindcss": "4.3.5",
     "ufo": "1.6.4",
     "unist-util-visit": "5.2.0",
@@ -36,11 +39,10 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@nuxt/eslint": "1.17.0",
-    "eslint": "10.16.0",
-    "eslint-plugin-better-tailwindcss": "4.11.0",
-    "nuxt-agent-discovery": "0.8.3",
+    "nuxt-agent-discovery": "0.9.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.2"
   }
 }

@@ -19,3 +19,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - vue3-marquee@4.3.0
+
+overrides:
+  # TypeScript 7 (native) has no JS compiler API yet, which vue-tsc/Volar require
+  typescript: 6.0.3

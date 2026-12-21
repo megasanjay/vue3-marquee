@@ -14,13 +14,19 @@ WHEN NOT TO USE: If you don't know the exact path and need to search/explore, us
 
 WORKFLOW: This tool returns the complete page content including title, description, and full markdown. Use this when you need to provide detailed answers or code examples from specific documentation pages.`,
   inputSchema: {
-    path: z.string().describe('The page path from list-pages or provided by the user (e.g., /getting-started/installation)')
+    path: z
+      .string()
+      .describe(
+        'The page path from list-pages or provided by the user (e.g., /getting-started/installation)'
+      )
   },
   cache: '1h',
   handler: async ({ path }) => {
     const event = useEvent()
     // Links only; never derived from request headers, which the caller controls
-    const siteUrl = import.meta.dev ? getRequestURL(event).origin : useRuntimeConfig(event).public.siteUrl
+    const siteUrl = import.meta.dev
+      ? getRequestURL(event).origin
+      : useRuntimeConfig(event).public.siteUrl
 
     try {
       const page = await queryCollection(event, 'docs')

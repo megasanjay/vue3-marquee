@@ -90,6 +90,44 @@
     </div>
 
     <div v-if="showAll">
+      <p>
+        Gradient overlay at a fractional width (no 1px seam on the trailing
+        edge)
+      </p>
+
+      <div style="width: 70.37%; margin: 0 auto">
+        <Vue3Marquee :gradient="true" gradient-length="15%" :clone="true">
+          <span v-for="n in 8" :key="n" class="pill">Item {{ n }}</span>
+        </Vue3Marquee>
+      </div>
+    </div>
+
+    <div v-if="showAll">
+      <p>Gradient mode: mask (over a gradient background)</p>
+
+      <div class="mask-background">
+        <Vue3Marquee :gradient="true" gradient-mode="mask" gradient-length="15%">
+          <img v-for="i in img_30" :key="i" height="80" :src="i" />
+        </Vue3Marquee>
+      </div>
+    </div>
+
+    <div v-if="showAll">
+      <p>Gradient mode: mask (vertical)</p>
+
+      <div class="mask-background" style="height: 200px; width: max-content">
+        <Vue3Marquee
+          :vertical="true"
+          :gradient="true"
+          gradient-mode="mask"
+          gradient-length="25%"
+        >
+          <img v-for="i in img_30" :key="i" height="50" :src="i" />
+        </Vue3Marquee>
+      </div>
+    </div>
+
+    <div v-if="showAll">
       <p>clone</p>
 
       <Vue3Marquee :clone="true" :duration="5">
@@ -310,5 +348,19 @@ export default defineComponent({
   color: #2c3e50;
   display: flex;
   flex-direction: column;
+}
+
+.pill {
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #35495e;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.mask-background {
+  margin: 0 auto;
+  padding: 1rem 0;
+  background: linear-gradient(135deg, #42b883, #35495e);
 }
 </style>

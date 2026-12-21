@@ -10,6 +10,7 @@ export interface MarqueeProps {
   gradientColor: any
   gradientWidth: string
   gradientLength: string
+  gradientMode: 'overlay' | 'mask'
   pauseOnHover: boolean
   pauseOnClick: boolean
   pauseOnReducedMotion: boolean

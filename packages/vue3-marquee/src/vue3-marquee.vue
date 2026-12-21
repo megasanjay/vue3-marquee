@@ -2,7 +2,11 @@
   <div
     v-if="ready"
     class="vue3-marquee"
-    :class="{ vertical: vertical, horizontal: !vertical }"
+    :class="{
+      vertical: vertical,
+      horizontal: !vertical,
+      'gradient-mask': showGradientMask,
+    }"
     :style="getCurrentStyle"
     :key="componentKey"
     @mouseenter="hoverStarted"
@@ -80,6 +84,7 @@ export interface MarqueeProps {
   gradientColor: any
   gradientWidth: string
   gradientLength: string
+  gradientMode: 'overlay' | 'mask'
   pauseOnHover: boolean
   pauseOnClick: boolean
   pauseOnReducedMotion: boolean
@@ -134,6 +139,12 @@ export default defineComponent({
 
     gradientLength: {
       type: String as PropType<MarqueeProps['gradientLength']>,
+    },
+
+    gradientMode: {
+      type: String as PropType<MarqueeProps['gradientMode']>,
+      default: 'overlay',
+      validator: (value: string) => ['overlay', 'mask'].includes(value),
     },
 
     pauseOnHover: {
@@ -474,12 +485,15 @@ export default defineComponent({
       return styles
     })
 
-    const showGradient = computed(() => {
-      if (props.gradient) {
-        return true
-      }
-      return false
-    })
+    // Overlay mode paints `gradientColor` over the edges. Mask mode fades the
+    // marquee itself, so it blends into any background.
+    const showGradient = computed(
+      () => props.gradient && props.gradientMode !== 'mask',
+    )
+
+    const showGradientMask = computed(
+      () => props.gradient && props.gradientMode === 'mask',
+    )
 
     const setupMarquee = async () => {
       if (props.vertical) {
@@ -585,6 +599,7 @@ export default defineComponent({
       marqueeOverlayContainer,
       componentKey,
       showGradient,
+      showGradientMask,
       cloneAmount,
       ForcesUpdate,
       checkForClone,
@@ -703,24 +718,32 @@ export default defineComponent({
 
 .vue3-marquee.horizontal > .overlay::before,
 .vue3-marquee.horizontal > .overlay::after {
-  background: linear-gradient(to right, var(--gradient-color));
   height: 100%;
   width: var(--gradient-length);
 }
 
 .vue3-marquee.vertical > .overlay::before,
 .vue3-marquee.vertical > .overlay::after {
-  background: linear-gradient(to bottom, var(--gradient-color));
   height: var(--gradient-length);
   width: 100%;
 }
 
+/* Each edge gets its own gradient direction instead of rotating the trailing
+   overlay, which left a 1px unfaded seam at fractional widths. */
+.vue3-marquee.horizontal > .overlay::before {
+  background: linear-gradient(to right, var(--gradient-color));
+}
+
 .vue3-marquee.horizontal > .overlay::after {
-  transform: rotateZ(180deg);
+  background: linear-gradient(to left, var(--gradient-color));
+}
+
+.vue3-marquee.vertical > .overlay::before {
+  background: linear-gradient(to bottom, var(--gradient-color));
 }
 
 .vue3-marquee.vertical > .overlay::after {
-  transform: rotateZ(-180deg);
+  background: linear-gradient(to top, var(--gradient-color));
 }
 
 .vue3-marquee > .overlay::before {
@@ -736,5 +759,30 @@ export default defineComponent({
 .vue3-marquee.vertical > .overlay::after {
   left: 0;
   bottom: 0;
+}
+
+.vue3-marquee.horizontal.gradient-mask {
+  --gradient-mask: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--gradient-length),
+    #000 calc(100% - var(--gradient-length)),
+    transparent
+  );
+}
+
+.vue3-marquee.vertical.gradient-mask {
+  --gradient-mask: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--gradient-length),
+    #000 calc(100% - var(--gradient-length)),
+    transparent
+  );
+}
+
+.vue3-marquee.gradient-mask {
+  -webkit-mask-image: var(--gradient-mask);
+  mask-image: var(--gradient-mask);
 }
 </style>
